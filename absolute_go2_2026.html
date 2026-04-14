@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ABSOLUTE 영어 | 고2 26년 3월 단어퀴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
+<style>
+:root{
+  --bg:#0b1520;--card:#13202f;--card2:#1a2d3f;--border:#213040;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold3:#f5e0a0;
+  --white:#f0f4f8;--muted:#6b8499;
+  --green:#22c55e;--red:#ef4444;--blue:#3b82f6;
+  --accent:#38bdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--white);font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 15% 15%,rgba(56,189,248,.04),transparent),radial-gradient(ellipse 50% 50% at 85% 85%,rgba(201,168,76,.04),transparent);pointer-events:none;z-index:0}
+
+/* 헤더 */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(11,21,32,.97);border-bottom:1px solid rgba(201,168,76,.2);backdrop-filter:blur(10px)}
+.hdr-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.brand-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;background:linear-gradient(120deg,var(--gold),var(--gold2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:1px}
+.tel{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold2);line-height:1.7;text-align:right}
+
+/* 공통 화면 */
+.screen{display:none;max-width:600px;margin:0 auto;padding:16px;position:relative;z-index:1}
+.screen.on{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* 홈 */
+.hero{text-align:center;padding:22px 0 18px}
+.hero-chip{display:inline-block;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:99px;padding:4px 14px;font-size:11px;color:var(--accent);letter-spacing:1px;margin-bottom:12px}
+.hero-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;line-height:1.25;margin-bottom:8px}
+.hero-title span{background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:12px;color:var(--muted);line-height:1.7}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.stat-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 6px;text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);line-height:1}
+.stat-l{font-size:9px;color:var(--muted);margin-top:3px}
+
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(56,189,248,.3),transparent)}
+
+/* 지문 선택 */
+.num-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}
+.num-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:10px}
+.num-btn{background:var(--card2);border:1.5px solid var(--border);border-radius:8px;color:var(--muted);padding:8px 4px;font-size:11px;font-family:'Space Mono',monospace;cursor:pointer;transition:all .2s;text-align:center}
+.num-btn.on{background:rgba(56,189,248,.12);border-color:var(--accent);color:var(--accent);font-weight:700}
+.num-btn:active{transform:scale(.93)}
+.sel-btns{display:flex;gap:8px}
+.s-btn{flex:1;padding:8px;border-radius:8px;font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;border:1.5px solid var(--border);transition:all .2s}
+.s-btn.all{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.4);color:var(--gold2)}
+.s-btn.none{background:transparent;color:var(--muted)}
+
+/* 액션 카드 */
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.action-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:16px 14px;cursor:pointer;transition:all .2s;text-align:center}
+.action-card:active{transform:scale(.97)}
+.action-card:hover{border-color:rgba(201,168,76,.4)}
+.ac-icon{font-size:24px;margin-bottom:8px}
+.ac-name{font-weight:700;font-size:13px;margin-bottom:3px}
+.ac-desc{font-size:11px;color:var(--muted)}
+.action-card.study{border-color:rgba(56,189,248,.3)}
+.action-card.quiz{border-color:rgba(201,168,76,.3)}
+
+/* 퀴즈 모드 선택 */
+.mode-list{display:grid;gap:9px;margin-bottom:16px}
+.mode-row{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:13px 15px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.mode-row:active{transform:scale(.98)}
+.mode-row:hover{border-color:rgba(201,168,76,.4)}
+.mr-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.mr-info{flex:1}
+.mr-name{font-weight:700;font-size:13px;margin-bottom:2px}
+.mr-desc{font-size:11px;color:var(--muted)}
+.mr-cnt{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);background:rgba(201,168,76,.1);border-radius:6px;padding:2px 8px}
+
+.cnt-row{display:flex;gap:8px;margin-bottom:16px}
+.cnt-btn{background:var(--card);border:1.5px solid var(--border);border-radius:9px;color:var(--muted);padding:9px 14px;font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s}
+.cnt-btn.on{border-color:var(--gold);background:rgba(201,168,76,.1);color:var(--gold2);font-weight:700}
+
+/* ══ 학습 화면 ══ */
+.study-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back-btn{width:36px;height:36px;border-radius:9px;background:var(--card);border:1px solid var(--border);color:var(--white);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.study-info{flex:1}
+.study-title{font-size:13px;font-weight:700;color:var(--white)}
+.study-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* 탭 필터 */
+.tab-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.tab-row::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;background:var(--card);border:1.5px solid var(--border);border-radius:99px;color:var(--muted);padding:6px 12px;font-size:11px;font-family:'Space Mono',monospace;cursor:pointer;transition:all .2s;white-space:nowrap}
+.tab-btn.on{background:rgba(56,189,248,.12);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+/* 단어 목록 */
+.word-list{display:grid;gap:8px;margin-bottom:16px}
+.word-row{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.word-row.learned{border-color:rgba(34,197,94,.25);background:rgba(34,197,94,.04)}
+.wr-left{flex:1;min-width:0}
+.wr-en{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px;word-break:break-word}
+.wr-ko{font-size:12px;color:var(--muted);line-height:1.5}
+.wr-num{font-size:10px;color:rgba(56,189,248,.6);font-family:'Space Mono',monospace;margin-bottom:4px}
+.wr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.speak-s{width:32px;height:32px;border-radius:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.speak-s:active{transform:scale(.9);background:rgba(201,168,76,.25)}
+.check-s{width:32px;height:32px;border-radius:8px;background:var(--card2);border:1.5px solid var(--border);color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.check-s.on{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+
+.study-summary{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ss-text{font-size:12px;color:var(--muted)}
+.ss-count{font-family:'Space Mono',monospace;font-size:14px;color:var(--green);font-weight:700}
+.start-quiz-btn{width:100%;padding:15px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0b1520;font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;letter-spacing:.5px}
+.start-quiz-btn:active{opacity:.9}
+
+/* ══ 퀴즈 화면 ══ */
+.qz-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.prog-wrap{flex:1}
+.prog-label{font-size:11px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+.prog-bar{height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:99px;transition:width .4s ease}
+
+.badge-row{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:4px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:99px;padding:3px 10px;font-size:10px;color:var(--gold2)}
+.badge.src{color:var(--muted);border-color:var(--border);background:var(--card)}
+
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 20px 22px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden;min-height:130px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--accent),transparent)}
+.word-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.05),transparent 60%);pointer-events:none}
+.wc-main{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.35;word-break:break-word;margin-bottom:6px}
+.wc-sub{font-size:11px;color:var(--muted)}
+.speak-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:99px;padding:5px 12px;font-size:11px;color:var(--gold2);cursor:pointer;margin-top:10px;transition:all .2s}
+.speak-btn:active{transform:scale(.95)}
+.speak-btn.pl{background:rgba(201,168,76,.25)}
+
+.choices{display:grid;gap:8px}
+.choice{background:var(--card);border:1.5px solid var(--border);border-radius:12px;color:var(--white);padding:14px 15px;font-size:13px;font-family:'Noto Sans KR',sans-serif;text-align:left;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:10px;word-break:break-word;line-height:1.5}
+.choice:active:not(:disabled){transform:scale(.98)}
+.ch-n{width:25px;height:25px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Space Mono',monospace;color:var(--muted)}
+.choice.correct{border-color:var(--green);background:rgba(34,197,94,.08)}
+.choice.correct .ch-n{background:var(--green);color:#fff}
+.choice.wrong{border-color:var(--red);background:rgba(239,68,68,.08);opacity:.7}
+.choice.wrong .ch-n{background:var(--red);color:#fff}
+.choice:disabled{cursor:default}
+
+.ans-reveal{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px;display:none}
+.ans-reveal.on{display:block;animation:fadeUp .25s ease}
+.ans-tag{margin-bottom:8px}
+.ok-tag{display:inline-block;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--green)}
+.ng-tag{display:inline-block;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--red)}
+.ans-lbl{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:8px 0 3px}
+.ans-val{font-size:13px;color:var(--white);line-height:1.6}
+.ans-val.en{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold2)}
+.ans-div{height:1px;background:var(--border);margin:8px 0}
+
+.next-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0b1520;font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;margin-top:12px;display:none;letter-spacing:.5px}
+.next-btn.on{display:block}
+.next-btn:active{opacity:.9}
+
+/* ══ 결과 ══ */
+.res-hero{text-align:center;padding:24px 0 20px}
+.res-ring{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:conic-gradient(var(--gold) 0%,var(--gold2) var(--pct,0%),var(--border) var(--pct,0%))}
+.res-inner{width:98px;height:98px;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.res-pct{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);line-height:1}
+.res-pl{font-size:9px;color:var(--muted)}
+.res-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:5px}
+.res-sub{font-size:12px;color:var(--muted)}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.res-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center}
+.res-n{font-family:'Playfair Display',serif;font-size:24px;line-height:1}
+.res-n.g{color:var(--green)}.res-n.r{color:var(--red)}.res-n.gold{color:var(--gold)}
+.res-l{font-size:10px;color:var(--muted);margin-top:3px}
+
+.wrong-hdr{font-size:12px;font-weight:700;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.wrong-item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:11px;padding:12px 14px;margin-bottom:8px}
+.wi-word{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--gold2)}
+.wi-mean{font-size:12px;color:var(--muted);margin-top:3px}
+.wi-num{font-size:10px;color:rgba(56,189,248,.6);font-family:'Space Mono',monospace;margin-bottom:3px}
+
+.res-btns{display:grid;gap:8px;margin-top:18px}
+.res-btn{width:100%;padding:14px;border-radius:12px;font-size:13px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;border:none;letter-spacing:.5px}
+.res-btn:active{transform:scale(.98)}
+.res-btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b1520}
+.res-btn.retry{background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);color:var(--red)}
+.res-btn.ghost{background:var(--card);border:1.5px solid var(--border);color:var(--white)}
+
+.footer-bar{text-align:center;padding:16px;border-top:1px solid var(--border);margin-top:28px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:13px;background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.footer-tel{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div>
+      <div class="brand-name">ABSOLUTE 영어</div>
+      <div class="brand-sub">고2 · 26년 3월 모의고사</div>
+    </div>
+    <div class="tel">1관 031-378-5993<br>2관 031-378-5994</div>
+  </div>
+</div>
+
+<!-- ① 홈 -->
+<div class="screen on" id="s-home">
+  <div class="hero">
+    <div class="hero-chip">2026학년도 3월 고2 전국연합학력평가</div>
+    <div class="hero-title">단어 완전 정복<br><span>학습 → 퀴즈</span></div>
+    <div class="hero-desc">지문 선택 → 목록 학습 → 퀴즈 도전<br>20~40번 전범위 · 총 224개</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-c"><div class="stat-n">224</div><div class="stat-l">전체단어</div></div>
+    <div class="stat-c"><div class="stat-n">17</div><div class="stat-l">지문수</div></div>
+    <div class="stat-c"><div class="stat-n" id="sel-n">17</div><div class="stat-l">선택지문</div></div>
+    <div class="stat-c"><div class="stat-n" id="learned-n">0</div><div class="stat-l">학습완료</div></div>
+  </div>
+
+  <!-- 지문 선택 -->
+  <div class="sec-lbl">지문 선택</div>
+  <div class="num-box">
+    <div class="num-grid" id="num-grid"></div>
+    <div class="sel-btns">
+      <button class="s-btn all" onclick="selAll()">✅ 전체 선택</button>
+      <button class="s-btn none" onclick="selNone()">☐ 전체 해제</button>
+    </div>
+  </div>
+
+  <!-- 학습 / 퀴즈 선택 -->
+  <div class="sec-lbl">학습 모드</div>
+  <div class="action-grid">
+    <div class="action-card study" onclick="goStudy()">
+      <div class="ac-icon">📖</div>
+      <div class="ac-name">단어 목록 학습</div>
+      <div class="ac-desc">스크롤로 전체 확인<br>발음 + 학습 완료 체크</div>
+    </div>
+    <div class="action-card quiz" onclick="goQuizSelect()">
+      <div class="ac-icon">✏️</div>
+      <div class="ac-name">퀴즈 시작</div>
+      <div class="ac-desc">영어→한글<br>한글→영어 · 유의어</div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-brand">ABSOLUTE EDUCATION</div>
+    <div class="footer-tel">1관 031-378-5993 · 2관 031-378-5994</div>
+  </div>
+</div>
+
+<!-- ② 학습 화면 -->
+<div class="screen" id="s-study">
+  <div class="study-top">
+    <button class="back-btn" onclick="show('s-home')">←</button>
+    <div class="study-info">
+      <div class="study-title">📖 단어 목록 학습</div>
+      <div class="study-sub" id="study-sub">단어를 확인하고 학습 완료 체크!</div>
+    </div>
+  </div>
+
+  <!-- 지문 탭 -->
+  <div class="tab-row" id="study-tabs"></div>
+
+  <!-- 학습 진행 -->
+  <div class="study-summary">
+    <span class="ss-text">학습 완료</span>
+    <span class="ss-count" id="learned-count">0 / 0</span>
+  </div>
+
+  <!-- 단어 목록 -->
+  <div class="word-list" id="word-list"></div>
+
+  <button class="start-quiz-btn" onclick="goQuizSelect()">✏️ 퀴즈 시작하기 →</button>
+
+  <div class="footer-bar">
+    <div class="footer-brand">ABSOLUTE EDUCATION</div>
+    <div class="footer-tel">1관 031-378-5993 · 2관 031-378-5994</div>
+  </div>
+</div>
+
+<!-- ③ 퀴즈 유형 선택 -->
+<div class="screen" id="s-qselect">
+  <div class="study-top">
+    <button class="back-btn" onclick="show('s-home')">←</button>
+    <div class="study-info">
+      <div class="study-title">✏️ 퀴즈 유형 선택</div>
+      <div class="study-sub">원하는 유형으로 도전하세요!</div>
+    </div>
+  </div>
+
+  <div class="sec-lbl">퀴즈 유형</div>
+  <div class="mode-list">
+    <div class="mode-row" onclick="startQuiz('e2k')">
+      <div class="mr-icon" style="background:linear-gradient(135deg,#1a5c3a,#1a8c5c)">🔤</div>
+      <div class="mr-info">
+        <div class="mr-name">영어 → 한글 뜻</div>
+        <div class="mr-desc">영단어 보고 올바른 뜻 선택</div>
+      </div>
+      <div class="mr-cnt" id="cnt-e2k">0개</div>
+    </div>
+    <div class="mode-row" onclick="startQuiz('k2e')">
+      <div class="mr-icon" style="background:linear-gradient(135deg,#1a3a5c,#1a5c8c)">📖</div>
+      <div class="mr-info">
+        <div class="mr-name">한글 뜻 → 영어</div>
+        <div class="mr-desc">한글 뜻 보고 올바른 영단어 선택</div>
+      </div>
+      <div class="mr-cnt" id="cnt-k2e">0개</div>
+    </div>
+    <div class="mode-row" onclick="startQuiz('syn')">
+      <div class="mr-icon" style="background:linear-gradient(135deg,#5c3a1a,#8c6b1a)">🔁</div>
+      <div class="mr-info">
+        <div class="mr-name">유의어 → 본문 단어</div>
+        <div class="mr-desc">유의어 보고 지문 속 영단어 선택</div>
+      </div>
+      <div class="mr-cnt" id="cnt-syn">0개</div>
+    </div>
+  </div>
+
+  <div class="sec-lbl">문제 수</div>
+  <div class="cnt-row">
+    <button class="cnt-btn" onclick="setCnt(this,10)">10문제</button>
+    <button class="cnt-btn on" onclick="setCnt(this,20)">20문제</button>
+    <button class="cnt-btn" onclick="setCnt(this,30)">30문제</button>
+    <button class="cnt-btn" onclick="setCnt(this,0)">전체</button>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-brand">ABSOLUTE EDUCATION</div>
+    <div class="footer-tel">1관 031-378-5993 · 2관 031-378-5994</div>
+  </div>
+</div>
+
+<!-- ④ 퀴즈 화면 -->
+<div class="screen" id="s-quiz">
+  <div class="qz-top">
+    <button class="back-btn" onclick="show('s-qselect')">←</button>
+    <div class="prog-wrap">
+      <div class="prog-label"><span id="q-lbl">1/20</span><span id="q-sc">맞춤: 0</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="q-prog" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="badge-row">
+    <span class="badge" id="q-type-badge">🔤 영어→한글</span>
+    <span class="badge src" id="q-src-badge">20번</span>
+  </div>
+  <div class="word-card">
+    <div class="wc-main" id="q-word">—</div>
+    <div class="wc-sub" id="q-hint">위 단어의 뜻을 고르세요</div>
+    <button class="speak-btn" id="q-speak" onclick="speakQ()">🔊 발음 듣기</button>
+  </div>
+  <div class="choices" id="q-choices"></div>
+  <div class="ans-reveal" id="ans-reveal">
+    <div class="ans-tag" id="ans-tag"></div>
+    <div class="ans-lbl">정답</div>
+    <div class="ans-val en" id="a-word"></div>
+    <div class="ans-val" id="a-mean"></div>
+  </div>
+  <button class="next-btn" id="q-next" onclick="nextQ()">다음 →</button>
+  <div class="footer-bar">
+    <div class="footer-brand">ABSOLUTE EDUCATION</div>
+    <div class="footer-tel">1관 031-378-5993 · 2관 031-378-5994</div>
+  </div>
+</div>
+
+<!-- ⑤ 결과 -->
+<div class="screen" id="s-result">
+  <div class="res-hero">
+    <div class="res-ring" id="res-ring"><div class="res-inner"><div class="res-pct" id="r-pct">0%</div><div class="res-pl">정답률</div></div></div>
+    <div class="res-title" id="r-title">완료!</div>
+    <div class="res-sub" id="r-sub"></div>
+  </div>
+  <div class="res-stats">
+    <div class="res-stat"><div class="res-n g" id="r-c">0</div><div class="res-l">정답</div></div>
+    <div class="res-stat"><div class="res-n r" id="r-w">0</div><div class="res-l">오답</div></div>
+    <div class="res-stat"><div class="res-n gold" id="r-t">0</div><div class="res-l">전체</div></div>
+  </div>
+  <div class="wrong-hdr">❌ 오답 노트</div>
+  <div id="wrong-list"></div>
+  <div class="res-btns">
+    <button class="res-btn retry" onclick="retryWrong()">❌ 오답만 재시험</button>
+    <button class="res-btn primary" onclick="restartSame()">🔄 같은 설정 재시작</button>
+    <button class="res-btn ghost" onclick="show('s-home')">🏠 홈으로</button>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-brand">ABSOLUTE EDUCATION</div>
+    <div class="footer-tel">1관 031-378-5993 · 2관 031-378-5994</div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// 단어 데이터
+// ══════════════════════════════════
+const DATA = {
+"20":[{w:"master",m:"~을 숙달하다, 통달하다"},{w:"reduce",m:"~을 줄이다"},{w:"distract ~ from",m:"~의 주의를 다른 데로 돌리다"},{w:"remedy",m:"해결책, 개선책"},{w:"inevitably",m:"불가피하게, 필연적으로"},{w:"bombard",m:"~에게 쏟아지다, 퍼부어지다"},{w:"transition",m:"전환, 이행"},{w:"counterbalance",m:"~을 상쇄하다, 균형을 맞추다"},{w:"laser-focused",m:"레이저처럼 집중된"},{w:"jumping-off point",m:"출발점, 기점"},{w:"shape",m:"~을 결정짓다"},{w:"unidimensional",m:"1차원의, 표면적인"},{w:"lead to",m:"~로 이어지다"},{w:"focused",m:"집중하는, 초점을 맞춘"}],
+"21":[{w:"establish",m:"~을 구축하다"},{w:"respectful",m:"존중하는"},{w:"acceptance",m:"수용"},{w:"regardless of",m:"~와 상관없이"},{w:"misconception",m:"오개념"},{w:"confront",m:"~에 맞서다"},{w:"bring to the forefront",m:"~을 전면에 드러내다"},{w:"be willing to",m:"기꺼이 ~하다"},{w:"equip",m:"~의 능력을 키우다"},{w:"defend",m:"~을 옹호하다"},{w:"indicate",m:"~을 나타내다, 가리키다"},{w:"derogatory",m:"비하하는"},{w:"educator",m:"교육자"},{w:"verbal",m:"언어적인"},{w:"shift ~ to",m:"~을 …으로 옮기다"}],
+"22":[{w:"intercity",m:"도시 간의"},{w:"passenger",m:"승객"},{w:"routine",m:"절차"},{w:"baggage",m:"짐"},{w:"connection",m:"환승"},{w:"delayed",m:"지연된"},{w:"commuter",m:"통근자"},{w:"luggage",m:"짐"},{w:"avoid",m:"~을 피하다"},{w:"conflict",m:"충돌"},{w:"platform",m:"승강장"},{w:"channelization",m:"다동선화"},{w:"desirable",m:"바람직한"},{w:"routing",m:"경로 선택"},{w:"separate",m:"분리된"}],
+"23":[{w:"performance",m:"공연"},{w:"lighting",m:"조명"},{w:"cue",m:"신호"},{w:"trigger",m:"~을 촉발하다"},{w:"motivation",m:"동기 부여"},{w:"subtle",m:"미묘한"},{w:"atmosphere",m:"분위기"},{w:"motivate",m:"~에 동기를 부여하다"},{w:"intention",m:"의도"},{w:"dramatic",m:"극적인"},{w:"transition",m:"전환"},{w:"intensity",m:"강도"},{w:"production",m:"작품"},{w:"button cue",m:"버튼 큐"}],
+"24":[{w:"impose ~ on",m:"~을 …에 부여하다"},{w:"characteristic",m:"특성, 특징"},{w:"signal",m:"신호"},{w:"remarkable",m:"놀라운"},{w:"playback",m:"재생"},{w:"loudspeaker",m:"스피커"},{w:"dramatically",m:"극적으로"},{w:"instrument",m:"악기"},{w:"microphone",m:"마이크"},{w:"acoustical",m:"음향의"},{w:"path",m:"경로"},{w:"location",m:"위치"}],
+"29":[{w:"the Industrial Revolution",m:"산업 혁명"},{w:"manufacturing",m:"제조(업)"},{w:"prior to",m:"~보다 이전에"},{w:"specialize in",m:"~을 전문으로 하다"},{w:"soundboard",m:"소리판, 공명판"},{w:"essentially",m:"기본적으로"},{w:"improvement",m:"향상, 개선"},{w:"efficiency",m:"효율성"},{w:"casting",m:"주조"},{w:"apprentice",m:"견습생"},{w:"facility",m:"시설"},{w:"lead to",m:"~로 이어지다, 초래하다"}],
+"30":[{w:"doctoral",m:"박사의"},{w:"significant",m:"상당한"},{w:"thorough",m:"철저한"},{w:"exploration",m:"탐구"},{w:"hinder",m:"~을 저해하다"},{w:"interdisciplinary",m:"학제간의, 여러 분야에 걸친"},{w:"breadth",m:"폭"},{w:"transferable",m:"전이 가능한, 다양하게 적용되는"},{w:"incorporate",m:"~을 통합하다"},{w:"curriculum",m:"교육과정"},{w:"consequently",m:"결과적으로"},{w:"adapt to",m:"~에 적응하다"},{w:"diverse",m:"다양한"},{w:"implement",m:"~을 시행하다"},{w:"acquire",m:"~을 얻다"}],
+"31":[{w:"imaginary",m:"상상의"},{w:"come to life",m:"살아 움직이다"},{w:"disrupt",m:"~을 방해하다"},{w:"causal",m:"인과의"},{w:"pretend",m:"~을 가장하다"},{w:"preschool",m:"미취학의, 유치원의"},{w:"exhibit",m:"~을 보이다"},{w:"avoidance",m:"~에 대한 회피"},{w:"refuse to",m:"~하기를 거부하다"},{w:"display",m:"~을 보이다"},{w:"remain",m:"~한 채로 남아 있다"},{w:"scary",m:"무서운"}],
+"32":[{w:"liberation",m:"해방"},{w:"aesthetic",m:"미적인; 미적인 것"},{w:"aesthetics",m:"미학"},{w:"emerge",m:"나타나다, 출현하다"},{w:"degrade",m:"~을 격하하다"},{w:"dismiss",m:"~을 무시하다"},{w:"prevalent",m:"만연한, 지배적인"},{w:"internalize",m:"~을 내면화하다"},{w:"intensify",m:"~을 강화시키다"},{w:"gratification",m:"만족감"},{w:"philosophical",m:"철학적인"},{w:"awareness",m:"인식"},{w:"clarify",m:"~을 명확하게 하다"},{w:"sensation",m:"감각"}],
+"33":[{w:"morally",m:"도덕적으로"},{w:"superior",m:"(~보다) 우월한"},{w:"possess",m:"~을 소유하다"},{w:"capacity",m:"능력"},{w:"moral agent",m:"도덕적 행위자"},{w:"superiority",m:"우월성"},{w:"deficiency",m:"결함"},{w:"comparative",m:"비교상의, 상대적인"},{w:"fulfill",m:"~을 충족시키다"},{w:"validly",m:"타당하게"},{w:"merit",m:"장점"},{w:"entity",m:"존재"}],
+"34":[{w:"artificial",m:"인공적인, 인위적인"},{w:"filler",m:"추임새"},{w:"machine-generated",m:"기계로 생성된"},{w:"natural-sounding",m:"자연스럽게 들리는"},{w:"reinforce",m:"~을 강화하다"},{w:"illusion",m:"환상"},{w:"inference",m:"추론"},{w:"conversational",m:"대화의"},{w:"cadence",m:"억양"},{w:"interlocutor",m:"대화 상대"},{w:"duration",m:"기간"},{w:"frequency",m:"빈도"},{w:"absence",m:"부재"},{w:"relevant",m:"적절한"}],
+"35":[{w:"standardization",m:"표준화"},{w:"reproduction",m:"복제, 재생산"},{w:"authentic",m:"진짜의"},{w:"narrative",m:"이야기"},{w:"certainty",m:"확신, 확실성"},{w:"accuracy",m:"정확성"},{w:"distribute",m:"~을 배포하다"},{w:"manuscript",m:"필사본"},{w:"exploration",m:"탐험"},{w:"evident",m:"분명한"},{w:"version",m:"판본"},{w:"oral-manuscript",m:"구전 필사본의"}],
+"36":[{w:"cultivate",m:"~을 경작하다"},{w:"millennia",m:"수천 년"},{w:"innovation",m:"혁신"},{w:"agricultural",m:"농업의"},{w:"productivity",m:"생산성"},{w:"manual labor",m:"육체노동"},{w:"suitable",m:"적합한"},{w:"ownership",m:"소유"},{w:"density",m:"밀도"},{w:"archaeological",m:"고고학적인"},{w:"topography",m:"지형"},{w:"limitation",m:"제한, 한계"},{w:"decline",m:"감소하다"}],
+"37":[{w:"terminology",m:"용어, 어휘 체계"},{w:"comparative",m:"비교의"},{w:"kinship",m:"친족"},{w:"typological",m:"유형학의"},{w:"probability",m:"확률"},{w:"predictable",m:"예측 가능한"},{w:"category",m:"범주"},{w:"define",m:"~을 정의하다, 규정하다"},{w:"brother-in-law",m:"형부, 처남, 시동생"},{w:"modify",m:"~을 변형하다"},{w:"core",m:"핵심의"},{w:"build up",m:"~을 구축하다"}],
+"38":[{w:"fictional",m:"허구의"},{w:"emit",m:"~을 발산하다"},{w:"fictionally",m:"허구적으로"},{w:"in-character",m:"배역에 충실한"},{w:"insufficient",m:"불충분한"},{w:"common ground",m:"공통된 기반"},{w:"make-believe",m:"가상 역할 놀이"},{w:"pretend",m:"~하는 척하다"},{w:"sufficient",m:"충분한"},{w:"maintain",m:"~을 유지하다"},{w:"confusion",m:"혼란"},{w:"participate",m:"참가하다"}],
+"39":[{w:"pressure",m:"압력"},{w:"uniformly",m:"균일하게"},{w:"variation",m:"변화"},{w:"intuitively",m:"직관적으로"},{w:"planetary",m:"행성의"},{w:"trivial",m:"미미한, 사소한"},{w:"atmosphere",m:"기압"},{w:"interior",m:"내부"},{w:"intuition",m:"직관"},{w:"metabolism",m:"신진대사"},{w:"plasma",m:"플라스마"},{w:"overlie",m:"위에 있다"},{w:"generate",m:"~을 발생시키다, 생성하다"}],
+"40":[{w:"self-experimentation",m:"자가 실험"},{w:"conventional",m:"전통적인"},{w:"hypothesis",m:"가설"},{w:"exploratory",m:"탐색적인"},{w:"theory-building",m:"이론을 구축하는"},{w:"eliminate",m:"~을 제거하다"},{w:"procedural",m:"절차적인"},{w:"maximize",m:"~을 극대화하다"},{w:"parameter",m:"매개 변수"},{w:"optimize",m:"최적화하다"},{w:"duration",m:"지속 시간"},{w:"convince",m:"~을 납득시키다"},{w:"generate",m:"~을 생성하다"}]
+};
+
+const NUMS = Object.keys(DATA);
+const FLAT = NUMS.flatMap(n => DATA[n].map(w=>({...w,n})));
+
+// 유의어 간단 매핑 (주요 단어만)
+const SYN = {
+  "master":"excel at, be skilled in","reduce":"decrease, lower, cut","remedy":"solution, cure, fix",
+  "inevitably":"unavoidably, certainly","transition":"shift, change, transformation",
+  "counterbalance":"offset, balance, compensate","establish":"build, create, found",
+  "acceptance":"approval, agreement","misconception":"misunderstanding, false belief",
+  "confront":"face, tackle, address","desirable":"preferable, ideal, favorable",
+  "motivation":"drive, incentive, purpose","subtle":"delicate, slight, understated",
+  "atmosphere":"mood, ambiance, feeling","dramatic":"striking, vivid, intense",
+  "remarkable":"extraordinary, notable, impressive","playback":"replay, reproduction",
+  "significant":"substantial, considerable, major","thorough":"comprehensive, complete, detailed",
+  "exploration":"investigation, study, research","hinder":"impede, obstruct, block",
+  "interdisciplinary":"cross-disciplinary, multidisciplinary","breadth":"width, range, scope",
+  "incorporate":"include, integrate, embed","curriculum":"syllabus, program, course",
+  "consequently":"therefore, as a result, hence","diverse":"varied, assorted, wide-ranging",
+  "acquire":"obtain, gain, get","emerge":"appear, arise, develop",
+  "prevalent":"widespread, common, dominant","intensify":"strengthen, increase, deepen",
+  "awareness":"consciousness, recognition","gratification":"satisfaction, pleasure, fulfillment",
+  "clarify":"explain, make clear","superior":"better, higher, greater",
+  "capacity":"ability, capability, power","deficiency":"lack, shortage, weakness",
+  "comparative":"relative, contrasting","merit":"advantage, virtue, worth",
+  "reinforce":"strengthen, support, boost","inference":"conclusion, deduction",
+  "relevant":"applicable, related, pertinent","standardization":"uniformity, normalization",
+  "authentic":"genuine, real, original","narrative":"story, account, tale",
+  "certainty":"confidence, assurance, sureness","accuracy":"precision, exactness, correctness",
+  "distribute":"spread, circulate, disseminate","innovation":"breakthrough, advancement, novelty",
+  "agricultural":"farming, rural, agrarian","productivity":"efficiency, output, performance",
+  "probability":"likelihood, chance, possibility","predictable":"foreseeable, expected, anticipated",
+  "category":"class, group, type","define":"determine, specify, clarify",
+  "insufficient":"inadequate, lacking","sufficient":"enough, adequate, ample",
+  "maintain":"keep, preserve, sustain","fictional":"imaginary, invented, made-up",
+  "variation":"change, difference, fluctuation","planetary":"cosmic, celestial",
+  "intuition":"instinct, gut feeling","generate":"produce, create, make",
+  "conventional":"traditional, standard, typical","hypothesis":"theory, assumption, premise",
+  "exploratory":"investigative, experimental","eliminate":"remove, get rid of, eradicate",
+  "maximize":"optimize, boost, increase","convince":"persuade, win over, assure"
+};
+
+// 상태
+let selNums = new Set(NUMS);
+let learnedSet = new Set();
+let quizMode = '';
+let quizCount = 20;
+let quizQueue = [], qIdx = 0, qCorrect = 0, wrongList = [];
+let curWord = null;
+let studyNum = NUMS[0]; // 현재 학습 탭
+
+// ── 초기화 ──
+function init(){
+  const grid = document.getElementById('num-grid');
+  NUMS.forEach(n=>{
+    const b = document.createElement('button');
+    b.className = 'num-btn on';
+    b.textContent = n+'번';
+    b.dataset.n = n;
+    b.onclick = ()=>toggleNum(b,n);
+    grid.appendChild(b);
+  });
+  updateHome();
+}
+
+function toggleNum(btn,n){
+  if(selNums.has(n)){selNums.delete(n);btn.classList.remove('on');}
+  else{selNums.add(n);btn.classList.add('on');}
+  updateHome();
+}
+function selAll(){NUMS.forEach(n=>selNums.add(n));document.querySelectorAll('.num-btn').forEach(b=>b.classList.add('on'));updateHome();}
+function selNone(){selNums.clear();document.querySelectorAll('.num-btn').forEach(b=>b.classList.remove('on'));updateHome();}
+
+function updateHome(){
+  document.getElementById('sel-n').textContent = selNums.size;
+  document.getElementById('learned-n').textContent = learnedSet.size;
+  const pool = getPool();
+  const synPool = pool.filter(w=>SYN[w.w]);
+  document.getElementById('cnt-e2k').textContent = pool.length+'개';
+  document.getElementById('cnt-k2e').textContent = pool.length+'개';
+  document.getElementById('cnt-syn').textContent = synPool.length+'개';
+}
+
+function getPool(numSet){
+  const s = numSet || selNums;
+  return FLAT.filter(w=>s.has(w.n));
+}
+
+function setCnt(el,n){
+  document.querySelectorAll('.cnt-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); quizCount=n;
+}
+
+// ── 학습 화면 ──
+function goStudy(){
+  if(selNums.size===0){alert('지문을 선택해 주세요!');return;}
+  studyNum = [...selNums][0];
+  renderStudyTabs();
+  renderWordList();
+  show('s-study');
+}
+
+function renderStudyTabs(){
+  const row = document.getElementById('study-tabs');
+  row.innerHTML='';
+  // 전체 탭
+  const all = document.createElement('button');
+  all.className = 'tab-btn'+(studyNum==='all'?' on':'');
+  all.textContent = '전체';
+  all.onclick = ()=>{studyNum='all';renderStudyTabs();renderWordList();};
+  row.appendChild(all);
+  [...selNums].sort((a,b)=>Number(a)-Number(b)).forEach(n=>{
+    const b = document.createElement('button');
+    b.className = 'tab-btn'+(studyNum===n?' on':'');
+    b.textContent = n+'번';
+    b.onclick = ()=>{studyNum=n;renderStudyTabs();renderWordList();};
+    row.appendChild(b);
+  });
+}
+
+function renderWordList(){
+  const words = studyNum==='all'
+    ? [...selNums].sort((a,b)=>Number(a)-Number(b)).flatMap(n=>DATA[n].map(w=>({...w,n})))
+    : DATA[studyNum]?.map(w=>({...w,n:studyNum}))||[];
+
+  const list = document.getElementById('word-list');
+  list.innerHTML='';
+  const total = words.length;
+  let done = words.filter(w=>learnedSet.has(w.n+'_'+w.w)).length;
+  document.getElementById('learned-count').textContent = `${done} / ${total}`;
+  document.getElementById('study-sub').textContent = `${studyNum==='all'?'전체':studyNum+'번'} · ${total}개 단어`;
+
+  words.forEach(item=>{
+    const key = item.n+'_'+item.w;
+    const isLearned = learnedSet.has(key);
+    const row = document.createElement('div');
+    row.className = 'word-row'+(isLearned?' learned':'');
+    row.innerHTML = `
+      <div class="wr-left">
+        <div class="wr-num">${item.n}번</div>
+        <div class="wr-en">${item.w}</div>
+        <div class="wr-ko">${item.m}</div>
+      </div>
+      <div class="wr-right">
+        <button class="speak-s" onclick="speakWord('${item.w.replace(/'/g,"\\'")}')">🔊</button>
+        <button class="check-s${isLearned?' on':''}" onclick="toggleLearned('${key}',this,event)">✓</button>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function toggleLearned(key, btn, e){
+  e.stopPropagation();
+  if(learnedSet.has(key)){learnedSet.delete(key);btn.classList.remove('on');btn.closest('.word-row').classList.remove('learned');}
+  else{learnedSet.add(key);btn.classList.add('on');btn.closest('.word-row').classList.add('learned');}
+  // 카운트 업데이트
+  const words = studyNum==='all'
+    ? [...selNums].flatMap(n=>DATA[n].map(w=>({...w,n})))
+    : DATA[studyNum]?.map(w=>({...w,n:studyNum}))||[];
+  const done = words.filter(w=>learnedSet.has(w.n+'_'+w.w)).length;
+  document.getElementById('learned-count').textContent = `${done} / ${words.length}`;
+  document.getElementById('learned-n').textContent = learnedSet.size;
+}
+
+function speakWord(word){
+  if(typeof responsiveVoice!=='undefined'){
+    responsiveVoice.speak(word,'US English Female',{rate:0.85});
+  } else {
+    const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=0.85;speechSynthesis.speak(u);
+  }
+}
+
+// ── 퀴즈 선택 ──
+function goQuizSelect(){
+  if(selNums.size===0){alert('지문을 선택해 주세요!');return;}
+  updateHome();
+  show('s-qselect');
+}
+
+// ── 퀴즈 시작 ──
+function startQuiz(mode, retryWords=null){
+  quizMode=mode;
+  let pool = retryWords || getPool();
+  if(mode==='syn') pool = pool.filter(w=>SYN[w.w]);
+  if(pool.length===0){alert('해당 유형의 단어가 없습니다!');return;}
+  pool = shuffle(pool);
+  if(!retryWords && quizCount>0) pool=pool.slice(0,quizCount);
+  quizQueue=pool; qIdx=0; qCorrect=0; wrongList=[];
+  show('s-quiz'); renderQ();
+}
+
+function renderQ(){
+  const item=quizQueue[qIdx], total=quizQueue.length;
+  curWord=item;
+  document.getElementById('q-lbl').textContent=`${qIdx+1}/${total}`;
+  document.getElementById('q-sc').textContent=`맞춤: ${qCorrect}`;
+  document.getElementById('q-prog').style.width=`${(qIdx/total)*100}%`;
+  document.getElementById('q-src-badge').textContent='📌 '+item.n+'번';
+
+  const labels={e2k:'🔤 영어→한글',k2e:'📖 한글→영어',syn:'🔁 유의어→단어'};
+  document.getElementById('q-type-badge').textContent=labels[quizMode];
+
+  let qText='', hint='';
+  if(quizMode==='e2k'){qText=item.w;hint='위 단어의 한글 뜻을 고르세요';}
+  else if(quizMode==='k2e'){qText=item.m;hint='위 뜻에 해당하는 영단어를 고르세요';}
+  else{qText=SYN[item.w]?.split(',')[0].trim()||item.w;hint='위 유의어에 해당하는 영단어를 고르세요';}
+
+  document.getElementById('q-word').textContent=qText;
+  document.getElementById('q-hint').textContent=hint;
+  document.getElementById('q-speak').style.display=(quizMode==='e2k'||quizMode==='syn')?'inline-flex':'none';
+
+  const correct=quizMode==='k2e'?item.w:item.m;
+  const pool=FLAT.filter(x=>x.w!==item.w);
+  const seen=new Set([correct]);const dist=[];
+  for(const d of shuffle(pool)){const v=quizMode==='k2e'?d.w:d.m;if(!seen.has(v)){seen.add(v);dist.push(v);if(dist.length===3)break;}}
+  const choices=shuffle([{t:correct,ok:true},...dist.map(d=>({t:d,ok:false}))]);
+
+  const grid=document.getElementById('q-choices');grid.innerHTML='';
+  ['①','②','③','④'].forEach((lbl,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';
+    btn.innerHTML=`<span class="ch-n">${lbl}</span><span>${choices[i].t}</span>`;
+    btn.onclick=()=>checkAns(choices[i].ok,btn,item,choices);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('ans-reveal').className='ans-reveal';
+  document.getElementById('q-next').className='next-btn';
+  document.getElementById('q-speak').classList.remove('pl');
+}
+
+function speakQ(){
+  if(!curWord)return;
+  const btn=document.getElementById('q-speak');btn.classList.add('pl');
+  const word=quizMode==='syn'?(SYN[curWord.w]?.split(',')[0].trim()||curWord.w):curWord.w;
+  speakWord(word);
+  setTimeout(()=>btn.classList.remove('pl'),2000);
+}
+
+function checkAns(ok,btn,item,choices){
+  document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.choice').forEach(b=>{
+    const t=b.querySelector('span:last-child').textContent;
+    const c=choices.find(x=>x.t===t);
+    if(c&&c.ok)b.classList.add('correct');
+  });
+  if(ok){qCorrect++;btn.classList.add('correct');}
+  else{btn.classList.add('wrong');wrongList.push(item);}
+  document.getElementById('q-sc').textContent=`맞춤: ${qCorrect}`;
+
+  const rev=document.getElementById('ans-reveal');rev.className='ans-reveal on';
+  document.getElementById('ans-tag').innerHTML=ok
+    ?'<span class="ok-tag">✅ 정답!</span>'
+    :'<span class="ng-tag">❌ 오답!</span>';
+  document.getElementById('a-word').textContent=item.w;
+  document.getElementById('a-mean').textContent=item.m;
+  document.getElementById('q-next').className='next-btn on';
+}
+
+function nextQ(){
+  qIdx++;
+  if(qIdx>=quizQueue.length)showResult();
+  else renderQ();
+}
+
+// ── 결과 ──
+function showResult(){
+  const total=quizQueue.length;
+  const pct=Math.round((qCorrect/total)*100);
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('res-ring').style.setProperty('--pct',pct+'%');
+  document.getElementById('r-c').textContent=qCorrect;
+  document.getElementById('r-w').textContent=total-qCorrect;
+  document.getElementById('r-t').textContent=total;
+  const msgs=[[90,'🏆 완벽!','압도적인 실력!'],[70,'👏 훌륭해요!','조금만 더!'],[50,'💪 노력 중!','오답 복습으로 점프업!'],[0,'📚 더 연습!','오답 집중 복습 필요!']];
+  const [,t,s]=msgs.find(([th])=>pct>=th);
+  document.getElementById('r-title').textContent=t;
+  document.getElementById('r-sub').textContent=s;
+
+  const wl=document.getElementById('wrong-list');wl.innerHTML='';
+  const uniq=[...new Map(wrongList.map(w=>[w.n+'_'+w.w,w])).values()];
+  if(uniq.length===0){
+    wl.innerHTML='<div style="text-align:center;color:var(--green);padding:18px;font-size:13px">✅ 오답 없음! 완벽합니다!</div>';
+  } else {
+    uniq.forEach(w=>{
+      const el=document.createElement('div');el.className='wrong-item';
+      el.innerHTML=`<div class="wi-num">${w.n}번</div><div class="wi-word">${w.w}</div><div class="wi-mean">${w.m}</div>`;
+      wl.appendChild(el);
+    });
+  }
+  show('s-result');
+}
+
+function retryWrong(){
+  if(wrongList.length===0)return;
+  const uniq=[...new Map(wrongList.map(w=>[w.n+'_'+w.w,w])).values()];
+  startQuiz(quizMode,uniq);
+}
+function restartSame(){startQuiz(quizMode);}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+init();
+</script>
+</body>
+</html>
